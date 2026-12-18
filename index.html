@@ -47,19 +47,9 @@
 </head>
 <body>
   <main class="card">
-    <section id="login" aria-labelledby="welcome-title">
-      <p class="eyebrow">یک آزمون کوچولوی خانوادگی</p>
-      <h1 id="welcome-title">💙 سلام مامان گلم 😍</h1>
-      <p>برای ورود به آزمون، رمز تاریخ تولدم رو وارد کن!</p>
-      <form id="login-form">
-        <label class="hidden" for="password">رمز ورود</label>
-        <input class="field" id="password" type="password" inputmode="numeric" autocomplete="off" placeholder="رمز ورود" required>
-        <button class="button primary" type="submit">ورود به آزمون 💙</button>
-      </form>
-      <p class="error" id="login-error" role="alert" aria-live="polite"></p>
-    </section>
+    <p class="eyebrow">💙 سلام مامان گلم 😍</p>
 
-    <section id="quiz" class="hidden" aria-labelledby="question-title">
+    <section id="quiz" aria-labelledby="question-title">
       <p class="eyebrow" id="number"></p>
       <div class="progress" role="progressbar" aria-label="پیشرفت آزمون" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0"><span></span></div>
       <h1 id="question-title" tabindex="-1"></h1>
@@ -103,19 +93,6 @@
 
     const byId = (id) => document.getElementById(id);
     const configured = () => [EMAILJS_PUBLIC_KEY, EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID].every((value) => value && !value.startsWith("YOUR_"));
-
-    byId("login-form").addEventListener("submit", (event) => {
-      event.preventDefault();
-      const pass = byId("password").value.trim();
-      if (pass === "۱۳۹۲" || pass === "1392") {
-        byId("login").classList.add("hidden");
-        byId("quiz").classList.remove("hidden");
-        showQuestion();
-      } else {
-        byId("login-error").textContent = "رمز اشتباهه مامان جان! 💙";
-        byId("password").focus();
-      }
-    });
 
     function showQuestion() {
       const question = questions[current];
@@ -201,6 +178,7 @@
 
     byId("retry-email").addEventListener("click", sendResult);
     byId("restart-button").addEventListener("click", () => window.location.reload());
+    showQuestion();
   </script>
 </body>
 </html>
